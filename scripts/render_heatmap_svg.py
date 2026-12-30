@@ -24,7 +24,7 @@ W = 1800
 PAD, PANE_PAD, BAR = 30, 24, 74
 CELL, GAP, R = 26, 6, 6
 COL = CELL + GAP
-HEAD_FS, FOOT_FS = 13.0, 15.0
+HEAD_FS, FOOT_FS = 19.0, 23.0
 SWEEP = 1.1                     # seconds for the gust to cross the year
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -36,7 +36,7 @@ def level(count, peak):
     flatten a low-volume year into a single shade."""
     if count <= 0:
         return 0
-    return min(4, 1 + int(count / max(peak, 1) * 3.999))
+    return min(4, 1 + int((count / max(peak, 1)) ** .5 * 3.999))       # square root: ordinary days differ too
 
 
 def build(data, theme):
@@ -49,10 +49,10 @@ def build(data, theme):
     weeks = ((end - start).days // 7) + 1
 
     gx = PAD + PANE_PAD
-    gy = BAR + PANE_PAD + 34 + 26                           # header + months
+    gy = BAR + PANE_PAD + 34 + 40                           # header + months
     grid_w = weeks * COL - GAP
     grid_h = 7 * COL - GAP
-    pane_h = PANE_PAD * 2 + 34 + 26 + grid_h + 44
+    pane_h = PANE_PAD * 2 + 34 + 40 + grid_h + 52
     H = BAR + pane_h + PAD
 
     col_t = SWEEP / weeks
@@ -83,16 +83,18 @@ def build(data, theme):
              'stroke-opacity=".55"/>')
 
     o.append(f'<g font-family="{MONO}" font-size="{HEAD_FS + 3:.0f}">')
-    o.append(f'<text x="{PAD + 6}" y="{PAD + 20}" fill="{t["ink"]}">'
+    o.append(f'<text x="{PAD + 82}" y="{PAD + 20}" fill="{t["ink"]}">'
              f'signal.map / 12 months</text>')
     o.append(f'<text x="{W - PAD - 6}" y="{PAD + 20}" text-anchor="end" '
              f'fill="{t["dim"]}">{data["total"]} events — '
              f'<tspan fill="{t["cyan"]}">$ ./scan --wind</tspan></text>')
     o.append('</g>')
+    for i, c in enumerate(("#FF5F57", "#FEBC2E", "#28C840")):
+        o.append(f'<circle cx="{PAD + 12 + i * 23}" cy="{PAD + 13}" r="7.5" fill="{c}"/>')
 
     o.append(f'<rect x="{PAD}" y="{BAR}" width="{W - PAD*2}" height="{pane_h:.0f}" '
              f'rx="14" fill="{t["sub"]}" stroke="{t["line"]}"/>')
-    o.append(f'<text x="{gx}" y="{BAR + PANE_PAD + 14}" font-family="{MONO}" '
+    o.append(f'<text x="{gx}" y="{BAR + PANE_PAD + 10}" font-family="{MONO}" '
              f'font-size="{HEAD_FS}" letter-spacing="2.4" fill="{t["cyan"]}">'
              f'CONTRIBUTION.GRID <tspan fill="{t["dim"]}">/ ACTIVITY.SIGNAL</tspan></text>')
     o.append(f'<line x1="{gx}" y1="{BAR + PANE_PAD + 26}" x2="{W - PAD - PANE_PAD}" '
@@ -129,6 +131,7 @@ def build(data, theme):
             continue
         o.append('<g>' + "".join(cells) + '</g>')
 
+    o.append(f'<clipPath id="pane"><rect x="{PAD}" y="{BAR}" width="{W - PAD*2}" height="{pane_h:.0f}" rx="14"/></clipPath><g clip-path="url(#pane)">')
     # gust locked to the reveal front
     o.append(f'<rect y="{gy - 20}" width="90" height="{grid_h + 40}" '
              f'fill="url(#gust)" x="{gx - 90}">'
@@ -149,18 +152,19 @@ def build(data, theme):
                  f'dur="{dur}s" begin="{delay}s" repeatCount="indefinite"/>'
                  '</rect>')
 
+    o.append('</g>')
     stats = (f'{data["total"]} contributions   ·   {data["current_streak"]} day streak'
              f'   ·   best {data["longest_streak"]}   ·   peak {peak} '
              f'on {data["best_day"]["date"]}')
-    fy = gy + grid_h + 34
+    fy = gy + grid_h + 48
     o.append(f'<text x="{gx}" y="{fy}" font-family="{MONO}" font-size="{FOOT_FS}" '
              f'fill="{t["ink"]}">{stats}</text>')
 
-    lx = W - PAD - PANE_PAD - (5 * COL + 90)
+    lx = W - PAD - PANE_PAD - (5 * COL + 58)
     o.append(f'<g font-family="{MONO}" font-size="{HEAD_FS}" fill="{t["dim"]}">')
     o.append(f'<text x="{lx - 8}" y="{fy}" text-anchor="end">Less</text>')
     for i, c in enumerate(t["levels"]):
-        o.append(f'<rect x="{lx + i*COL}" y="{fy - 14}" width="{CELL}" '
+        o.append(f'<rect x="{lx + i*COL}" y="{fy - 20}" width="{CELL}" '
                  f'height="{CELL}" rx="{R}" fill="{c}"/>')
     o.append(f'<text x="{lx + 5*COL + 6}" y="{fy}">More</text>')
     o.append('</g>')

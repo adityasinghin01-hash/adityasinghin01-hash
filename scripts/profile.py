@@ -4,8 +4,7 @@ USERNAME = "adityasinghin01-hash"
 HANDLE = "aditya"
 NAME = "Aditya Singh"
 
-# Rendered as label ······· value. Keep values under ~34 characters; the info
-# column is fixed width and longer strings collide with the leader dots.
+# Rendered as label ······· value. Keep label + value under ~38 characters.
 IDENTITY = [
     ("Subject", NAME),
     ("Role",    "Backend developer · student"),
@@ -22,8 +21,14 @@ SECTIONS = [
     ]),
     ("BUILD.LOG", [
         ("FuelPrint", "1st of 30 · IDEAVERSE"),
+        ("Offproof",  "Leaver logins, off"),
         ("tote",      "AI memory, any computer"),
         ("ShiftWise", "Scheduling backend"),
+    ]),
+    ("MERGED.INTO", [
+        ("Pygments",    "Jsonnet strings"),
+        ("SchemaStore", "14 nyc options"),
+        ("edgartools",  "Corrected 10-K figures"),
     ]),
     ("GRID.LINKS", [
         ("GitHub", "@" + USERNAME),
@@ -32,11 +37,5 @@ SECTIONS = [
 ]
 
 LOCK = "BACKEND / AI / WEB"
-CHIPS = ["⌂ GITHUB", USERNAME.upper(), "X", "LINKEDIN"]
+CHIPS = ["GITHUB", USERNAME.upper(), "X", "LINKEDIN"]
 FOOTER = "BACKEND / AI-ASSISTED / SHIPPED SOFTWARE"
-
-SOCIALS = [
-    ("GitHub",   f"https://github.com/{USERNAME}"),
-    ("X",        "https://x.com/aditya_s0z"),
-    ("LinkedIn", "https://www.linkedin.com/in/aditya-singh-aa365a386"),
-]
