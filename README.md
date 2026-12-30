@@ -73,7 +73,7 @@ Your AI assistant’s memory, moved to a new computer with one command. Then it 
 
 <a href="https://github.com/adityasinghin01-hash">GitHub</a> &nbsp;·&nbsp;
 <a href="https://x.com/aditya_s0z">X</a> &nbsp;·&nbsp;
-<a href="https://www.linkedin.com/in/aditya-singh-aa365a386">LinkedIn</a>
+<a href="https://www.linkedin.com/in/aditya-singh-524312433">LinkedIn</a>
 
 </div>
 
